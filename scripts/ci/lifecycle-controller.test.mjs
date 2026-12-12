@@ -5,8 +5,35 @@ import { spawnSync } from "node:child_process";
 const source = readFileSync(".github/workflows/trusted-pr-lifecycle.yml", "utf8").replace(/\r\n/g, "\n");
 const ai = source.includes("process_pr()");
 const smart = source.includes("deploy.yml/dispatches");
-const script = source.split("        run: |\n")[1].split("\n").map((line) => line.replace(/^ {10}/, "")).join("\n");
+// Select the queue's shell block by job, even when another job precedes it.
+const queue = source.split("\n  queue-trusted-pr:\n")[1]?.split(/\n  [\w-]+:\n/)[0];
+assert.ok(queue, "trusted PR queue job must exist");
+const block = queue.match(/^        run: \|\n((?: {10}.*(?:\n|$)|\n)+)/m);
+assert.ok(block, "trusted PR queue must have a shell script");
+const script = block[1].replace(/^ {10}/gm, "");
+assert.match(queue, /github\.event_name != 'repository_dispatch'/);
+const receiver = source.split("\n  verify-merge:\n")[1]?.split(/\n  [\w-]+:\n/)[0];
+assert.ok(receiver, "post-merge receiver must exist");
+assert.match(receiver, /github\.event\.repository\.private == false/);
+assert.match(receiver, /github\.event_name == 'repository_dispatch'/);
+assert.match(receiver, /contents: read\n +pull-requests: read\n +actions: write/);
+assert.doesNotMatch(receiver, /actions\/checkout@|contents: write|pull-requests: write/);
+assert.match(receiver, /"expected_sha=\{sha\}"/);
+
 const bash = process.platform === "win32" ? "C:/Program Files/Git/bin/bash.exe" : "bash";
+const ci = readFileSync(".github/workflows/ci.yml", "utf8").replace(/\r\n/g, "\n");
+const guard = ci.match(/- name: Verify dispatched revision\n +if: github.event_name == 'workflow_dispatch'\n +env:\n +EXPECTED_SHA: .*\n +run: (.+)/);
+assert.ok(guard && guard.index < ci.indexOf("uses: actions/checkout@"));
+for (const [ref, sha, expectedStatus] of [
+  ["refs/heads/dev", "current", 0],
+  ["refs/heads/dev", "stale", 1],
+  ["refs/heads/main", "current", 1],
+]) {
+  const result = spawnSync(bash, ["-c", guard[1]], {
+    env: { ...process.env, GITHUB_REF: ref, GITHUB_SHA: sha, EXPECTED_SHA: "current" },
+  });
+  assert.equal(result.status, expectedStatus, "dispatch must match the expected dev revision");
+}
 assert.equal(spawnSync(bash, ["-n"], { input: script, encoding: "utf8" }).status, 0);
 assert.doesNotMatch(source, /actions\/checkout@|pull_request_target:/);
 assert.match(source, /--match-head-commit/);
