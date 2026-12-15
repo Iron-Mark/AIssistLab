@@ -49,7 +49,7 @@ async function main(): Promise<void> {
     "force refresh should bypass cached values",
   );
 
-  let resolveLoad: ((value: number) => void) | null = null;
+  let resolveLoad: (value: number) => void = () => {};
   const pendingLoad = new Promise<number>((resolve) => {
     resolveLoad = resolve;
   });
@@ -57,7 +57,7 @@ async function main(): Promise<void> {
   const second = cache.get("beta", async () => {
     throw new Error("Concurrent cache load should be deduped.");
   });
-  resolveLoad?.(42);
+  resolveLoad(42);
   assert.deepEqual(await Promise.all([first, second]), [42, 42]);
 
   cache.clear("beta");
@@ -74,7 +74,7 @@ async function main(): Promise<void> {
     "full clear should remove all cached values",
   );
 
-  let resolveClearedLoad: ((value: number) => void) | null = null;
+  let resolveClearedLoad: (value: number) => void = () => {};
   const clearedPending = cache.get(
     "cleared",
     () =>
@@ -83,7 +83,7 @@ async function main(): Promise<void> {
       }),
   );
   cache.clear("cleared");
-  resolveClearedLoad?.(50);
+  resolveClearedLoad(50);
   assert.equal(await clearedPending, 50);
   assert.equal(
     await cache.get("cleared", async () => 51),
@@ -91,8 +91,8 @@ async function main(): Promise<void> {
     "a load that resolves after clear must not repopulate the cache",
   );
 
-  let resolveOldLoad: ((value: number) => void) | null = null;
-  let resolveFreshLoad: ((value: number) => void) | null = null;
+  let resolveOldLoad: (value: number) => void = () => {};
+  let resolveFreshLoad: (value: number) => void = () => {};
   const oldPending = cache.get(
     "refreshed",
     () =>
@@ -108,8 +108,8 @@ async function main(): Promise<void> {
       }),
     { forceRefresh: true },
   );
-  resolveOldLoad?.(60);
-  resolveFreshLoad?.(61);
+  resolveOldLoad(60);
+  resolveFreshLoad(61);
   assert.deepEqual(await Promise.all([oldPending, freshPending]), [60, 61]);
   assert.equal(
     await cache.get("refreshed", async () => 62),

@@ -150,6 +150,7 @@ async function main() {
   });
   for await (const ev of ollama.generate!({
     prompt: "Hi",
+    context: "",
     citations: [],
     timeoutMs: 5_000,
   })) {
@@ -187,6 +188,7 @@ async function main() {
   await assert.rejects(async () => {
     for await (const ev of pandevBad.generate!({
       prompt: "test",
+      context: "",
       citations: [],
       timeoutMs: 5_000,
     })) {
@@ -247,6 +249,7 @@ async function main() {
   await assert.rejects(async () => {
     for await (const ev of gemini.generate!({
       prompt: "hi",
+      context: "",
       citations: [],
       timeoutMs: 5_000,
       abortSignal: abortController.signal,

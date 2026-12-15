@@ -43,8 +43,6 @@ const passed = getSettingsClaudePanelState({
   claudeStatus,
   activeRuntime: {
     provider: "claude_code_cli",
-    claudeCliEnabled: true,
-    configDirConfigured: true,
     source: "runtime",
   },
   claudeTestResult: {
@@ -71,8 +69,6 @@ const stale = getSettingsClaudePanelState({
   claudeStatus,
   activeRuntime: {
     provider: "anthropic_api",
-    claudeCliEnabled: false,
-    configDirConfigured: false,
     source: "process",
   },
   claudeTestResult: {
@@ -113,8 +109,6 @@ const builtinLogin = getSettingsClaudePanelState({
   },
   activeRuntime: {
     provider: "claude_code_cli",
-    claudeCliEnabled: true,
-    configDirConfigured: true,
     source: "runtime",
   },
   claudeTestResult: null,

@@ -11,7 +11,7 @@ export function isWindowsLikePath(value: string): boolean {
   return /^[A-Za-z]:[\\/]/.test(value) || value.includes("\\");
 }
 
-export function pathApiFor(value: string): path.PlatformPath {
+export function pathApiFor(value: string) {
   return isWindowsLikePath(value) ? path.win32 : path.posix;
 }
 

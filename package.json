@@ -2,6 +2,9 @@
   "name": "rag-interface",
   "version": "0.1.0",
   "private": true,
+  "engines": {
+    "node": ">=26"
+  },
   "scripts": {
     "dev": "next dev --webpack --hostname 127.0.0.1",
     "build": "next build --webpack",
@@ -42,7 +45,7 @@
   "devDependencies": {
     "@types/archiver": "^7.0.0",
     "@types/js-yaml": "^4.0.9",
-    "@types/node": "^20",
+    "@types/node": "^26.6.12",
     "@types/react": "^18",
     "@types/react-dom": "^18",
     "@vscode/ripgrep": "^1.18.0",

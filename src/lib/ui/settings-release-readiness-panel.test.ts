@@ -1,9 +1,10 @@
 import assert from "node:assert/strict";
+import type { ReleaseReadinessResponse } from "@/lib/release/readiness-types";
 import {
   getSettingsReleaseReadinessPanelState,
 } from "./settings-release-readiness-panel";
 
-const report = {
+const report: ReleaseReadinessResponse = {
   schemaVersion: 1 as const,
   generatedAt: "2026-06-19T00:00:00.000Z",
   summary: {

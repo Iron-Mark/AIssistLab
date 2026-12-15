@@ -4,8 +4,6 @@ import {
   getBrowserSessionStorage,
 } from "./browser-storage";
 
-type GlobalWithWindow = typeof globalThis & { window?: unknown };
-
 function withWindow<T>(value: unknown, fn: () => T): T {
   const descriptor = Object.getOwnPropertyDescriptor(globalThis, "window");
   Object.defineProperty(globalThis, "window", {
@@ -19,7 +17,7 @@ function withWindow<T>(value: unknown, fn: () => T): T {
     if (descriptor) {
       Object.defineProperty(globalThis, "window", descriptor);
     } else {
-      delete (globalThis as GlobalWithWindow).window;
+      delete (globalThis as { window?: unknown }).window;
     }
   }
 }
@@ -35,7 +33,7 @@ function createStorage() {
 const originalDescriptor = Object.getOwnPropertyDescriptor(globalThis, "window");
 try {
   if (originalDescriptor) {
-    delete (globalThis as GlobalWithWindow).window;
+    delete (globalThis as { window?: unknown }).window;
   }
   assert.equal(getBrowserLocalStorage(), null);
   assert.equal(getBrowserSessionStorage(), null);

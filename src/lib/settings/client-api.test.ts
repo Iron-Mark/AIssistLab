@@ -124,7 +124,10 @@ describe("settings client API helpers", () => {
     assert.equal(result.raw, "LLM_PROVIDER=claude_code_cli");
     assert.equal(calls[0].input, "/api/settings");
     assert.equal(calls[0].init?.method, "POST");
-    assert.equal(calls[0].init?.headers?.["Content-Type"], "application/json");
+    assert.equal(
+      (calls[0].init?.headers as Record<string, string> | undefined)?.["Content-Type"],
+      "application/json",
+    );
     assert.deepEqual(JSON.parse(String(calls[0].init?.body)), {
       vars: { LLM_PROVIDER: "claude_code_cli" },
       claudeProfileSelection: { profileId: "default" },
