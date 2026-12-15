@@ -7,7 +7,6 @@ const readyStatus: ChatPageStatus = {
   canSend: true,
   blockingReason: null,
   suggestedAction: null,
-  claudeCliEnabled: false,
   suggestedQuestions: ["Which skill should I use?"],
   index: {
     status: "ready",

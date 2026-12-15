@@ -99,13 +99,13 @@ async function main(): Promise<void> {
       },
       resolveClaudeProfileSelection: async (selection, options) => {
         selectionSeen = selection;
-        configuredConfigDirSeen = options.configuredConfigDir;
+        configuredConfigDirSeen = options?.configuredConfigDir;
         return resolvedSelection();
       },
       getClaudeConfigDir: () => "~\\.claude-profiles\\configured",
       getClaudeCliEnv: (configDir) => {
         configDirSeenByEnvBuilder = configDir;
-        return { CLAUDE_CONFIG_DIR: configDir ?? "" };
+        return { CLAUDE_CONFIG_DIR: configDir ?? "" } as unknown as NodeJS.ProcessEnv;
       },
       launchVisibleCommand: (command, args, env) => {
         launched.push({ command, args, env });
@@ -138,7 +138,7 @@ async function main(): Promise<void> {
     }),
     resolveClaudeLoginCommand: async () => loginCommand({ available: false }),
     resolveClaudeProfileSelection: async () => resolvedSelection(),
-    getClaudeCliEnv: (configDir) => ({ CLAUDE_CONFIG_DIR: configDir ?? "" }),
+    getClaudeCliEnv: (configDir) => ({ CLAUDE_CONFIG_DIR: configDir ?? "" }) as unknown as NodeJS.ProcessEnv,
     commandExists: async () => true,
     launchVisibleCommand: (command, args, env) => {
       launched.push({ command, args, env });

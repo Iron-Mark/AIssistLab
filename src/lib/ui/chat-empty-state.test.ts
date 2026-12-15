@@ -86,7 +86,7 @@ function main() {
     indexStatus: "stale",
   });
   assert.equal(
-    actionById(staleActions, "export-diagnostics")?.href,
+    (actionById(staleActions, "export-diagnostics") as { href?: string } | undefined)?.href,
     "/export?diagnostics=true",
     "index maintenance path should keep diagnostics export query",
   );
@@ -106,7 +106,7 @@ function main() {
     canSend: false,
   });
   assert.equal(
-    actionById(blockedActions, "export-diagnostics")?.href,
+    (actionById(blockedActions, "export-diagnostics") as { href?: string } | undefined)?.href,
     "/export?diagnostics=true",
     "non-failed blocked state should point to diagnostics export",
   );
@@ -128,7 +128,7 @@ function main() {
     indexStatus: "failed",
   });
   assert.equal(
-    actionById(failedActions, "export-diagnostics")?.href,
+    (actionById(failedActions, "export-diagnostics") as { href?: string } | undefined)?.href,
     "/export?diagnostics=true",
     "diagnostics action should deep-link to diagnostics export",
   );
@@ -149,7 +149,7 @@ function main() {
     canSend: true,
   });
   assert.equal(
-    actionById(statusErrorActions, "export-diagnostics")?.href,
+    (actionById(statusErrorActions, "export-diagnostics") as { href?: string } | undefined)?.href,
     "/export?diagnostics=true",
     "status-error state should point to diagnostics export",
   );
@@ -160,7 +160,7 @@ function main() {
     indexStatus: "missing",
   });
   assert.equal(
-    actionById(emptyIndexActions, "export-diagnostics")?.href,
+    (actionById(emptyIndexActions, "export-diagnostics") as { href?: string } | undefined)?.href,
     "/export?diagnostics=true",
     "empty index should keep diagnostics export query",
   );

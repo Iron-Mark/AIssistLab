@@ -76,6 +76,7 @@ const baseInput: SetupDoctorInput = {
     profiles: [defaultProfile],
     selectedProfile: defaultProfile,
     selectedProfileFingerprint: "default-fingerprint",
+    lastCliSmokeTest: null,
     auth: {
       checked: true,
       loggedIn: true,
@@ -105,7 +106,13 @@ const baseInput: SetupDoctorInput = {
   },
 };
 
-function build(overrides: Partial<SetupDoctorInput> = {}) {
+function build(
+  overrides: Partial<Omit<SetupDoctorInput, "paths" | "index" | "claude">> & {
+    paths?: Partial<SetupDoctorInput["paths"]>;
+    index?: Partial<SetupDoctorInput["index"]>;
+    claude?: Partial<SetupDoctorInput["claude"]>;
+  } = {},
+) {
   return buildSetupDoctorReport({
     ...baseInput,
     ...overrides,
@@ -330,7 +337,7 @@ function build(overrides: Partial<SetupDoctorInput> = {}) {
       configDirConfigured: true,
       selectedProfile: { ...secondaryProfile, selected: true },
     },
-  } as Partial<SetupDoctorInput>);
+  });
   const syncCheck = report.checks.find((item) => item.id === "runtime-env-sync");
   assert.equal(syncCheck?.status, "ok");
   assert.equal(syncCheck?.severity, "optional");

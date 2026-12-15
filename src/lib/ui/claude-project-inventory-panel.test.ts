@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import type { SetupDoctorCheck } from "@/lib/settings/doctor-model";
 import { getClaudeProjectInventoryPanelState } from "./claude-project-inventory-panel";
 
 const inventory = {
@@ -15,7 +16,7 @@ const inventory = {
   reloadHints: ["Reload Claude Code after settings changes."],
 };
 
-const checks = [
+const checks: SetupDoctorCheck[] = [
   {
     id: "claude-project-settings",
     group: "claude-project",

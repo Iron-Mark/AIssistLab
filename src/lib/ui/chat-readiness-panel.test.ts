@@ -67,6 +67,7 @@ const blockedCliStatus: ChatReadinessStatus = {
   lastCliSmokeTest: {
     checked: true,
     ok: false,
+    output: null,
     error: "Sanitized CLI failure.",
   },
 };
@@ -113,10 +114,6 @@ assert.equal(
 assert.equal(
   indexSuggestedAction({
     status: "failed",
-    skillCount: 0,
-    chunkCount: 0,
-    staleReason: null,
-    error: "bad index",
   }),
   "Fix the index error, then rebuild.",
 );
