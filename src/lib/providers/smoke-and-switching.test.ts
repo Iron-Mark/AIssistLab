@@ -81,7 +81,7 @@ async function main() {
 
   // 3. Tier 1 CLI smoke test uses exact prompt, sanitized env, and sanitizes outputs
   let capturedArgs: string[] = [];
-  let capturedEnv: NodeJS.ProcessEnv = {};
+  let capturedEnv: Partial<NodeJS.ProcessEnv> = {};
   let launchedLogin: { command: string; args: string[] } | null = null;
 
   const adapters = createTier1CliAdapters({

@@ -61,10 +61,7 @@ async function main() {
         score: 60,
         categories: [
           {
-            id: "safety",
             status: "error" as const,
-            message: "Unsafe language is present.",
-            suggestedFix: "Rewrite boundaries.",
           },
         ],
       },
@@ -109,10 +106,7 @@ async function main() {
         score: 70,
         categories: [
           {
-            id: "examples",
             status: "warn" as const,
-            message: "Only one trigger example is present.",
-            suggestedFix: "Add another trigger example.",
           },
         ],
       },

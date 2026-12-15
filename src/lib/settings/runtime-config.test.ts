@@ -90,7 +90,7 @@ async function main(): Promise<void> {
           runtime.getRuntimeProviderValue("CLAUDE_CONFIG_DIR"),
           sensitiveConfigDir,
         );
-        assert.equal(runtime.getRuntimeProviderValue("WORKSPACE_ROOT"), undefined);
+        assert.equal(runtime.getRuntimeProviderValue("WORKSPACE_ROOT" as never), undefined);
 
         const publicJson = JSON.stringify(runtime.getActiveRuntimeProviderStatus());
         assert.equal(publicJson.includes(secretApiKey), false);
@@ -118,7 +118,7 @@ async function main(): Promise<void> {
         const providerEnv = runtime.getActiveProviderRuntimeEnv();
         assert.equal(providerEnv.LLM_PROVIDER, "claude_code_cli");
         assert.equal(providerEnv.ENABLE_LOCAL_CLAUDE_CLI, "true");
-        assert.equal(providerEnv.WORKSPACE_ROOT, undefined);
+        assert.equal((providerEnv as Record<string, string | undefined>).WORKSPACE_ROOT, undefined);
 
         const { buildClaudeCliEnvForCommand } = await import("../rag/llm-config");
         const cliEnv = buildClaudeCliEnvForCommand(sensitiveConfigDir);

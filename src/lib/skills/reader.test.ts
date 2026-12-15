@@ -105,11 +105,15 @@ async function main() {
 
     const originalReadFile = fs.readFile;
     const transientPathSuffix = "transient.md";
-    fs.readFile = (async (filePath, ...args) => {
+    fs.readFile = (async (filePath: Parameters<typeof fs.readFile>[0], ...args: unknown[]) => {
       if (String(filePath).endsWith(transientPathSuffix)) {
         throw new Error("Simulated transient read failure");
       }
-      return originalReadFile.call(fs, filePath, ...args);
+      return (originalReadFile as (...a: unknown[]) => ReturnType<typeof fs.readFile>).call(
+        fs,
+        filePath,
+        ...args,
+      );
     }) as typeof fs.readFile;
 
     try {

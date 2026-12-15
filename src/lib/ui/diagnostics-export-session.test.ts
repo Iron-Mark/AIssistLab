@@ -18,7 +18,7 @@ function withMockWindow<T>(windowState: MockWindow, fn: () => T): T {
   try {
     return fn();
   } finally {
-    (globalThis as { window?: MockWindow }).window = previousWindow;
+    (globalThis as { window?: unknown }).window = previousWindow;
   }
 }
 
