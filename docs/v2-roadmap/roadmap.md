@@ -4,7 +4,7 @@
 
 V1 should ship as a Claude-first local RAG and skill workflow. V2 should keep that foundation and generalize it into a provider-agnostic local AI runtime workbench that can discover, test, select, and run multiple local AI CLIs or local model servers without exposing device-local identity or secret state.
 
-This roadmap is documentation-only. It does not change the current v1 API surface or the Claude-focused runtime.
+This roadmap is a status-aware plan. The provider registry and multi-provider runtime described below are now implemented; roadmap entries distinguish shipped foundations from remaining work.
 
 ## Navigation
 
@@ -16,21 +16,21 @@ This roadmap is documentation-only. It does not change the current v1 API surfac
 - [Open Source Inspiration](./open-source-inspiration.md)
 - [Test Plan](./test-plan.md)
 
-## Current V1 Baseline
+## Current Implementation Snapshot
 
-The current implementation is intentionally narrow:
+The V1 Claude-first foundation remains supported, and the planned V2 provider foundation has since been implemented:
 
-- LLM provider selection is hard-coded around `anthropic_api` and `claude_code_cli`.
-- Claude CLI is the only local subscription-backed CLI provider.
-- Claude profile discovery, status, login, smoke testing, and runtime-applied provider settings already establish the privacy and local-only patterns V2 should reuse.
-- Setup Doctor already explains local readiness deterministically.
-- Chat, skill editing, RAG index state, and export diagnostics are local-first and privacy-preserving.
+- A typed provider registry includes Anthropic API, Claude Code, Tier 1 and Tier 2 CLIs, Cursor Agent, Continue, Goose, Cline, Ollama, LM Studio, OpenRouter, LiteLLM, and the PanDev gateway.
+- Provider discovery, status, explicit login/test actions, activation, and sanitized summaries are integrated with Settings and the provider API.
+- Chat generation uses the active provider contract; configured fallback order and capability-based candidate selection are available.
+- Local provider operations remain localhost-only. Detection does not automatically activate a provider or start login/generation.
+- Grok Build and agy remain deferred because their non-interactive CLI help does not establish a read-only/no-write execution contract.
 
-That is a good V1 shipping shape. V2 should not expand provider support until the Claude path is stable in production-like local usage.
+Implementation status is maintained in the [adapter backlog](./adapter-backlog.md). The [support matrix](./research-cli-support-matrix.md) is research context, not a live PATH or auth report.
 
 ## Product Direction
 
-V2 should become a local AI runtime workbench:
+The product direction is a local AI runtime workbench:
 
 - Detect installed AI runtimes shallowly and safely.
 - Show readiness for each runtime without leaking account or device-specific state.
@@ -43,7 +43,7 @@ The app should not become an arbitrary command runner. Providers must be allowli
 
 ## Phase Order
 
-### V1: Claude-First Release
+### V1: Claude-First Baseline
 
 Ship the current Claude-focused app.
 
@@ -56,9 +56,9 @@ Acceptance criteria:
 - Setup Doctor gives deterministic readiness checks.
 - RAG index and skill QA workflows are stable enough for local users.
 
-### V2.1: Provider Registry Foundation
+### V2.1: Provider Registry Foundation - Implemented
 
-Introduce provider registry types and read-only discovery without switching chat generation yet.
+Provider registry types and read-only discovery are in place, with Claude retained as the reference adapter.
 
 Acceptance criteria:
 
@@ -68,9 +68,9 @@ Acceptance criteria:
 - Existing Claude endpoints keep working during migration.
 - All provider status output passes sanitization tests.
 
-### V2.2: Multi-CLI Smoke Tests
+### V2.2: Multi-CLI Smoke Tests - Implemented
 
-Add explicit smoke-test actions for Tier 1 providers.
+Tier 1 providers expose explicit smoke-test actions through the shared provider contract.
 
 Acceptance criteria:
 
@@ -79,9 +79,9 @@ Acceptance criteria:
 - Child-process envs are provider-specific and remove conflicting secrets where needed.
 - Failures are cleanly categorized as missing executable, not signed in, permission required, provider policy blocked, timeout, or unknown.
 
-### V2.3: Active Provider Switching
+### V2.3: Active Provider Switching - Implemented
 
-Move chat generation onto the registry.
+Chat generation uses the active provider through the registry contract.
 
 Acceptance criteria:
 
@@ -90,9 +90,9 @@ Acceptance criteria:
 - Existing `anthropic_api` and `claude_code_cli` settings migrate without breaking old `.env.local` files.
 - Setup Doctor explains provider mismatch and smoke-test state for any active provider.
 
-### V2.4: Local Model Servers And Gateways
+### V2.4: Local Model Servers And Gateways - Implemented
 
-Add adapters for Ollama, LM Studio, LiteLLM, and OpenRouter-style gateways.
+Adapters support Ollama, LM Studio, LiteLLM, and OpenRouter-style gateways.
 
 Acceptance criteria:
 
@@ -100,9 +100,9 @@ Acceptance criteria:
 - API gateway adapters support model catalogs, health checks, and auth presence checks without serializing keys.
 - Hosted gateway support is clearly separated from local subscription CLI support.
 
-### V3: Routing And Orchestration
+### V3: Routing And Orchestration - Core Implemented; Further Work Optional
 
-Add higher-impact routing after the provider abstraction is proven.
+The current implementation supports configured fallback order and capability tags/candidate resolution. Further routing work should be driven by validated user needs rather than rebuilding the provider foundation.
 
 Acceptance criteria:
 
@@ -111,9 +111,9 @@ Acceptance criteria:
 - Future routing can choose providers by capability: fast answer, code edit, local-only, long-context, or cheapest API gateway.
 - Observability is sanitized and bounded: provider id, status, latency bucket, error category, and smoke-test state only.
 
-## Public Interfaces To Plan
+## Public Interfaces
 
-V2 should introduce these endpoints while keeping existing Claude endpoints until migration is complete:
+The provider API includes these interfaces alongside the existing Claude compatibility endpoints:
 
 - `GET /api/settings/providers`
 - `GET /api/settings/providers/:providerId/status`
@@ -140,14 +140,6 @@ All endpoints that report device-local provider state must remain localhost-only
 - Local status commands can print account, org, token, or path details.
 - Several ecosystem projects are moving quickly, so adapter implementation needs source-specific validation before coding.
 
-## Recommended Next Implementation Slice
+## Recommended Next Work
 
-Build V2.1 first:
-
-1. Add provider registry types and adapter interfaces.
-2. Wrap the existing Claude CLI provider in that contract.
-3. Add read-only provider discovery for Tier 1 commands.
-4. Show provider cards in Settings without changing chat routing.
-5. Extend Setup Doctor to report provider registry readiness.
-
-That slice creates the abstraction without increasing generation risk.
+Do not restart with V2.1: its registry, discovery, Settings integration, and provider contract already exist. Keep Grok Build and agy deferred until a vendor-documented or otherwise verifiable no-write invocation is available. For other additions, first confirm the provider's command/API contract, safe execution mode, and sanitizer coverage; then update the adapter backlog and support matrix with evidence.

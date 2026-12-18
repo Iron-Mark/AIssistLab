@@ -2,6 +2,8 @@
 
 Use this checklist to keep the final V1 release pass scoped to the Claude-first local app. It separates Codex-controlled gates from device/account checks that must stay manual.
 
+Current status: manual QA issue #3 was closed on 2026-07-07 after its device/account gates were recorded as verified. See [latest local QA evidence](latest-local-qa-evidence.md) for the automated checkpoint and manual-evidence freshness.
+
 ## Scope Boundary
 
 V1 includes the current Skill Workshop RAG app: Settings, Skills, Editor, Guided Builder, Chat, Export, Setup Doctor, V1 Release Readiness, sanitized diagnostics, and Manual QA Evidence.
@@ -13,7 +15,7 @@ V1 does not include the V2 provider registry, new AI provider adapters, hosted l
 - Latest local QA evidence reflects the current branch, merged hardening PR, commit, test count, and manual-gate status.
 - Release notes describe the latest automated hardening checkpoint.
 - Docs index and README link to this checklist.
-- GitHub issue #3 remains the manual QA tracker.
+- GitHub issue #3 is closed; retain it as the manual QA record.
 
 Evidence:
 

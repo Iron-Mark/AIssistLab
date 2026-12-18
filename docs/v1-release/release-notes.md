@@ -2,6 +2,13 @@
 
 Skill Workshop RAG V1 is a Claude-first local workbench for managing Claude Code skills, checking setup readiness, and asking RAG-backed questions over a configured skills workspace.
 
+## 2026-12-19 Provider And Dependency Release Checkpoint
+
+- Completed the isolated dependency migration batches and promoted `dev` to `main` through PR #129 (`97fb767d3c5e6358baa9e5b77e4cd3f3401f7166`).
+- The release gate passed and `npm audit --audit-level=moderate` reported zero vulnerabilities. The shipped stack includes Next.js 16.5.3, React 19.3.1, TypeScript 6.0.3, Tailwind CSS 4.3.5, and Archiver 8.0.0; ESLint remains on 9.39.5 due to upstream peer compatibility.
+- Production returned HTTP 200 with all five required security headers. Local Node 26 SSR returned HTTP 200 with zero `ExperimentalWarning: localStorage` lines.
+- Manual QA issue #3 was closed on 2026-07-07 after its three device/account gates were recorded as verified; those checks were not repeated during this dependency migration.
+
 ## 2026-08-10 Dependency Security Checkpoint
 
 - Updated Next.js and `eslint-config-next` to 16.3.0, `js-yaml` to 4.3.1, and PostCSS to 8.5.26, with fixed transitive versions recorded in the lockfile.
