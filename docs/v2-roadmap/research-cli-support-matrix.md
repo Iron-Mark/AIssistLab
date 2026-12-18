@@ -24,6 +24,8 @@ No raw executable paths, account names, profile names, or local config paths sho
 | LM Studio | `local_model_server` | `lms` and local HTTP API | Explicit path, bundled CLI, PATH, local server health | `lms server start`, SDK or local API | Local models; optional LM Studio login for hub/publish flows | HTTP/SDK responses, OpenAI-compatible and Anthropic-compatible endpoints | Low for local API, Medium for CLI | [CLI docs](https://lmstudio.ai/docs/cli), [developer docs](https://lmstudio.ai/docs/developer) |
 | Continue CLI | `agent_cli` | `cn` | Explicit path, npm/global install, PATH | `cn -p` | Continue account/API key or local provider config | Final response to stdout in headless mode | Medium | [CLI guide](https://docs.continue.dev/guides/cli), [quickstart](https://docs.continue.dev/cli/quickstart) |
 | Cursor Agent | `agent_cli` | `cursor-agent` | Explicit path, official install path validation, PATH | Needs runtime/help validation before implementation | Cursor account/subscription | Needs runtime/help validation | High | [Cursor CLI overview](https://cursor.com/docs/cli/overview), [Cursor CLI product page](https://cursor.com/cli) |
+| Grok Build CLI | `agent_cli` | `grok` | Local command found; supported discovery paths not validated | `-p`/`--single`; help lists `plain`, `json`, `streaming-json`, `streaming-messages-json`, `stream-json`; no verified no-write guarantee | Not validated for an adapter | Parser contract not validated | High | Current local `grok --help`; read-only mode requires official confirmation |
+| agy CLI | `agent_cli` | `agy` | Local command found; supported discovery paths not validated | `--print`/`--prompt`; help lists `text`, `json`, `stream-json`; `--mode plan` is not verified as no-write | Not validated for an adapter | Parser contract not validated | High | Current local `agy --help`; read-only mode requires official confirmation |
 | OpenRouter | `api_gateway` | HTTP API / SDK | Env presence and HTTP health | OpenAI-compatible HTTP call | API key | JSON/streaming via HTTP | Medium | [Quickstart](https://openrouter.ai/docs/quickstart) |
 | LiteLLM | `api_gateway` | `litellm` proxy or SDK | Explicit proxy URL, health check, PATH optional | OpenAI-compatible proxy | Provider keys or virtual keys | JSON/streaming via HTTP | Medium | [GitHub repo](https://github.com/BerriAI/litellm) |
 
@@ -34,5 +36,6 @@ No raw executable paths, account names, profile names, or local config paths sho
 - Validate each CLI with `--help` or an official status command before using a hard-coded invocation.
 - Never treat PATH presence as auth readiness.
 - Never run agentic CLIs with broad write/tool permissions during smoke tests.
+- Grok Build and agy have non-interactive prompt and structured-output flags, but help output does not establish a no-write contract; keep both unimplemented until that contract is independently verified.
 - For Kiro, support both documented `kiro-cli` and observed `kiro` command names, but require a runtime command-shape check.
 - For Cursor Agent, official docs exist but the exact machine-readable headless behavior still needs local validation before adapter work.

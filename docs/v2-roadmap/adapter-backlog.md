@@ -134,6 +134,22 @@ Adapters should be added progressively. The first provider in each tier should p
 - Main risk: omitting `--plan` or passing `-y` enters Act/YOLO mode.
 - Source: [Cline CLI docs](https://docs.cline.bot/)
 
+### Grok Build CLI
+
+- Command: `grok`
+- Help confirms `-p`/`--single` prompt mode and JSON/streaming output formats, but does not guarantee that `--permission-mode plan` or `--sandbox` enforces a no-write execution contract.
+- Current status: not implemented. Do not execute prompts or add a chat adapter until official documentation or a safely testable contract confirms non-interactive read-only behavior.
+- If revisited, explicitly forbid `--always-approve`, permission modes `acceptEdits`/`auto`/`dontAsk`/`bypassPermissions`, and tool/allow overrides until each option's behavior is verified.
+- Main risk: headless single-turn mode can still expose agent tools; output format alone does not make execution read-only.
+
+### agy CLI
+
+- Command: `agy`
+- Help confirms `--print`/`--prompt` and `--output-format` (`text`, `json`, `stream-json`), but does not guarantee that `--mode plan` prevents file or shell writes.
+- Current status: not implemented. Do not execute prompts or add a chat adapter until official documentation or a safely testable contract confirms non-interactive read-only behavior.
+- If revisited, explicitly forbid `--dangerously-skip-permissions`, modes `accept-edits`/`auto`, and workspace-expansion or project-creation options until each option's behavior is verified.
+- Main risk: print mode is non-interactive, not proof of read-only execution.
+
 ### OpenRouter Gateway
 
 - Adapter kind: `api_gateway`.

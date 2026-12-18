@@ -80,7 +80,7 @@ npm run cleanup:project:dry-run
 
 - Upgraded `archiver` and `@types/archiver` to `^8.0.0`; migrated the ZIP factory call to Archiver 8's named `ZipArchive` class and handled the async finalization promise while preserving streaming responses.
 - Scoped the `readdir-glob` `minimatch` override to `^11.0.18` after Archiver 8's dependency tree exposed three moderate advisories; `npm audit --audit-level=moderate` now reports zero vulnerabilities.
-- Full release verification, including ZIP diagnostics export tests and live local smoke, passed; `npm audit --audit-level=moderate` reports zero vulnerabilities. PR/merge checkpoint pending.
+- Full release verification, including ZIP diagnostics export tests and live local smoke, passed; `npm audit --audit-level=moderate` reports zero vulnerabilities. PR #127 merged to `dev` as `b00270ed5faf8c971eed2296e5d56c2219815fc0`.
 
 ## Acceptance Criteria
 
