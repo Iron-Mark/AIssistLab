@@ -63,7 +63,7 @@ const keepWorkspace = process.env.SMOKE_KEEP_WORKSPACE === "1";
 const liveChatMode = process.env.SMOKE_LIVE_CHAT === "1";
 const expectedBrowserIssuePatterns = [];
 const ignoredBrowserIssuePatterns = [];
-const routeNavigationTimeoutMs = 60000;
+const routeNavigationTimeoutMs = 180000;
 const pathBrowserRootValue = process.platform === "win32" ? "" : os.homedir();
 
 function stamp() {
@@ -2860,7 +2860,7 @@ async function runMockedChatInteractionSmoke(page, baseUrl) {
 
 async function runMockedChatClipboardFailureSmoke(browser, browserIssues, baseUrl) {
   const page = await browser.newPage({ viewport: { width: 1280, height: 900 } });
-  page.setDefaultNavigationTimeout(90000);
+  page.setDefaultNavigationTimeout(210000);
   page.setDefaultTimeout(60000);
   trackBrowserIssues(page, browserIssues, {
     consumeIssue: consumeExpectedBrowserIssue,

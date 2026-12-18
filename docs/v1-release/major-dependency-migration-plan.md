@@ -56,6 +56,12 @@ npm run cleanup:project:dry-run
 - Anthropic SDK 0.106 can change streaming event types used by `src/lib/rag/generator.ts`.
 - Archiver 8 can change typings or stream behavior used by diagnostics ZIP generation.
 
+## Batch 1A Compatibility Checkpoint (2026-12-18)
+
+- TypeScript 6.0.3 is within `eslint-config-next@16.5.3`'s declared TypeScript peer range (`>=4.8.4 <6.1.0`).
+- ESLint 10.17.0 is not currently compatible with the resolved Next ESLint plugins: `eslint-plugin-import@2.32.0` requires ESLint through 9, `eslint-plugin-jsx-a11y@6.10.2` requires ESLint through 9, and `eslint-plugin-react@7.37.5` requires ESLint through 9. `npm ls eslint typescript --depth=2` reports the ESLint 10 tree as invalid.
+- Keep ESLint on 9 for this batch; do not override these peer ranges or use legacy peer resolution. Revisit ESLint 10 only after the Next ESLint plugin dependency ranges support it.
+
 ## Acceptance Criteria
 
 - All batches land on `dev` with passing `npm run verify:release`.
