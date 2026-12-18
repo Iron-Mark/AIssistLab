@@ -11,7 +11,7 @@ interface SkillEditorHeaderProps {
   savedMessage: string;
   hasUnsavedChanges: boolean;
   confirmDiscard: boolean;
-  discardStayButtonRef: RefObject<HTMLButtonElement>;
+  discardStayButtonRef: RefObject<HTMLButtonElement | null>;
   saveAction: SkillEditorSaveAction;
   onCancel: () => void;
   onStay: () => void;

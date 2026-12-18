@@ -1,8 +1,5 @@
 import Link from "next/link";
-import type {
-  KeyboardEvent,
-  RefObject,
-} from "react";
+import type { KeyboardEvent, RefObject } from "react";
 import { APP_ROUTES } from "@/lib/routes/app-routes";
 import type { ChatReadinessActionVisibility } from "@/lib/ui/chat-empty-state";
 import type { ChatComposerActionState } from "@/lib/ui/chat-composer-action";
@@ -22,7 +19,7 @@ interface ChatComposerProps {
   statusError: string | null;
   statusTitle: string;
   statusTone: ChatStatusTone;
-  textareaRef: RefObject<HTMLTextAreaElement>;
+  textareaRef: RefObject<HTMLTextAreaElement | null>;
   onInputChange: (value: string) => void;
   onKeyDown: (
     event: KeyboardEvent<HTMLTextAreaElement>,

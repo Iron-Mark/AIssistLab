@@ -16,7 +16,7 @@ interface SkillEditorMetadataPanelProps {
   mode: "create" | "edit";
   templates: SkillTemplate[];
   pendingTemplate: SkillTemplate | null;
-  templateKeepButtonRef: RefObject<HTMLButtonElement>;
+  templateKeepButtonRef: RefObject<HTMLButtonElement | null>;
   activeValidationErrors: SkillValidationError[];
   hasServerValidationErrors: boolean;
   setupChecks: SkillEditorSetupCheck[];

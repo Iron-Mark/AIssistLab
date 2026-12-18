@@ -12,8 +12,8 @@ interface SkillEditorBodyPanelProps {
   activeTab: EditorTabId;
   body: string;
   bodyError?: SkillValidationError;
-  editTabButtonRef: RefObject<HTMLButtonElement>;
-  previewTabButtonRef: RefObject<HTMLButtonElement>;
+  editTabButtonRef: RefObject<HTMLButtonElement | null>;
+  previewTabButtonRef: RefObject<HTMLButtonElement | null>;
   onTabChange: (tab: EditorTabId) => void;
   onTabKeyDown: (event: KeyboardEvent<HTMLButtonElement>) => void;
   onBodyChange: (body: string) => void;

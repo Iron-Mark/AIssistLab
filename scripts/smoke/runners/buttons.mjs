@@ -54,6 +54,9 @@ const riskyButtonLabelPatterns = [
   /^open\b/i,
   /^chat$/i,
   /^settings$/i,
+  /^test$/i,
+  /^detect$/i,
+  /^set active$/i,
 ];
 
 function assert(condition, message) {
