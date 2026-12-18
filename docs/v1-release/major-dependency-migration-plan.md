@@ -74,7 +74,13 @@ npm run cleanup:project:dry-run
 - Upgraded `tailwindcss` and added `@tailwindcss/postcss`, both `^4.3.5`; migrated PostCSS and the CSS entry point to Tailwind 4.
 - Moved the legacy background/foreground theme aliases to CSS `@theme inline`; removed the unused v3 TypeScript config after confirming those classes are not referenced.
 - Kept `tailwindcss` explicitly installed as required by Tailwind's PostCSS plugin setup and added it to Knip's ignored dependencies because Knip cannot follow the CSS/PostCSS plugin reference.
-- Full release verification, including production, local, and button smoke checks, passed. PR/merge checkpoint pending.
+- Full release verification, including production, local, and button smoke checks, passed. PR #126 merged to `dev` as `0dc6d6813394a742d685f818ea61107554022f27`.
+
+## Batch 1D Archiver 8 Checkpoint (2026-12-18)
+
+- Upgraded `archiver` and `@types/archiver` to `^8.0.0`; migrated the ZIP factory call to Archiver 8's named `ZipArchive` class and handled the async finalization promise while preserving streaming responses.
+- Scoped the `readdir-glob` `minimatch` override to `^11.0.18` after Archiver 8's dependency tree exposed three moderate advisories; `npm audit --audit-level=moderate` now reports zero vulnerabilities.
+- Full release verification, including ZIP diagnostics export tests and live local smoke, passed; `npm audit --audit-level=moderate` reports zero vulnerabilities. PR/merge checkpoint pending.
 
 ## Acceptance Criteria
 
