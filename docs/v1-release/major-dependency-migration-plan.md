@@ -56,6 +56,32 @@ npm run cleanup:project:dry-run
 - Anthropic SDK 0.106 can change streaming event types used by `src/lib/rag/generator.ts`.
 - Archiver 8 can change typings or stream behavior used by diagnostics ZIP generation.
 
+## Batch 1A Compatibility Checkpoint (2026-12-18)
+
+- TypeScript 6.0.3 is within `eslint-config-next@16.5.3`'s declared TypeScript peer range (`>=4.8.4 <6.1.0`).
+- ESLint 10.17.0 is not currently compatible with the resolved Next ESLint plugins: `eslint-plugin-import@2.32.0` requires ESLint through 9, `eslint-plugin-jsx-a11y@6.10.2` requires ESLint through 9, and `eslint-plugin-react@7.37.5` requires ESLint through 9. `npm ls eslint typescript --depth=2` reports the ESLint 10 tree as invalid.
+- Keep ESLint on 9 for this batch; do not override these peer ranges or use legacy peer resolution. Revisit ESLint 10 only after the Next ESLint plugin dependency ranges support it.
+
+## Batch 1B React 19 Checkpoint (2026-12-18)
+
+- Upgraded `react` and `react-dom` to `^19.3.1`, with `@types/react@^19.3.4` and `@types/react-dom@^19.3.0`.
+- Updated five component ref props to accept nullable React 19 ref values.
+- PR #125 merged to `dev` as `af2fe550dc2e9aa0bc6a957ce6f4f2e96ace754c`; full release verification and `npm audit --audit-level=moderate` passed.
+- The Node 26 production SSR probe returned HTTP 200 with zero `ExperimentalWarning: localStorage` lines.
+
+## Batch 1C Tailwind 4 Checkpoint (2026-12-18)
+
+- Upgraded `tailwindcss` and added `@tailwindcss/postcss`, both `^4.3.5`; migrated PostCSS and the CSS entry point to Tailwind 4.
+- Moved the legacy background/foreground theme aliases to CSS `@theme inline`; removed the unused v3 TypeScript config after confirming those classes are not referenced.
+- Kept `tailwindcss` explicitly installed as required by Tailwind's PostCSS plugin setup and added it to Knip's ignored dependencies because Knip cannot follow the CSS/PostCSS plugin reference.
+- Full release verification, including production, local, and button smoke checks, passed. PR #126 merged to `dev` as `0dc6d6813394a742d685f818ea61107554022f27`.
+
+## Batch 1D Archiver 8 Checkpoint (2026-12-18)
+
+- Upgraded `archiver` and `@types/archiver` to `^8.0.0`; migrated the ZIP factory call to Archiver 8's named `ZipArchive` class and handled the async finalization promise while preserving streaming responses.
+- Scoped the `readdir-glob` `minimatch` override to `^11.0.18` after Archiver 8's dependency tree exposed three moderate advisories; `npm audit --audit-level=moderate` now reports zero vulnerabilities.
+- Full release verification, including ZIP diagnostics export tests and live local smoke, passed; `npm audit --audit-level=moderate` reports zero vulnerabilities. PR #127 merged to `dev` as `b00270ed5faf8c971eed2296e5d56c2219815fc0`.
+
 ## Acceptance Criteria
 
 - All batches land on `dev` with passing `npm run verify:release`.

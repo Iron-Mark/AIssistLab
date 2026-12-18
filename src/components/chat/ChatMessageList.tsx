@@ -26,7 +26,7 @@ interface ChatMessageListProps {
   emptySuggestions: string[];
   copiedMessageId: string | null;
   streaming: boolean;
-  bottomRef: RefObject<HTMLDivElement>;
+  bottomRef: RefObject<HTMLDivElement | null>;
   onRenderEmptyAction: (action: ChatEmptyAction) => ReactNode;
   onSuggestionSelect: (question: string) => void;
   onCopyMessage: (message: Message) => void;

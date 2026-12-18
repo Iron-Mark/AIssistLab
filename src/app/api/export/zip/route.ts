@@ -1,4 +1,4 @@
-import archiver from "archiver";
+import { ZipArchive } from "archiver";
 import { readAllSkills } from "@/lib/skills/reader";
 import { Readable } from "stream";
 import { jsonError } from "@/lib/api/responses";
@@ -46,7 +46,7 @@ export const GET = withLocalDeviceGuard(async (request: Request) => {
     return jsonError("No skills matched the requested names.", 404);
   }
 
-  const archive = archiver("zip", { zlib: { level: 9 } });
+  const archive = new ZipArchive({ zlib: { level: 9 } });
 
   for (const skill of skills) {
     archive.append(skill.raw, { name: `${skill.name}.md` });
@@ -109,9 +109,12 @@ export const GET = withLocalDeviceGuard(async (request: Request) => {
     });
   }
 
-  archive.finalize();
-
   const webStream = Readable.toWeb(archive) as ReadableStream;
+  void archive.finalize().catch((error: unknown) => {
+    archive.destroy(
+      error instanceof Error ? error : new Error("ZIP export failed."),
+    );
+  });
 
   return new Response(webStream, {
     headers: {

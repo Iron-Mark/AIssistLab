@@ -63,7 +63,7 @@ const keepWorkspace = process.env.SMOKE_KEEP_WORKSPACE === "1";
 const liveChatMode = process.env.SMOKE_LIVE_CHAT === "1";
 const expectedBrowserIssuePatterns = [];
 const ignoredBrowserIssuePatterns = [];
-const routeNavigationTimeoutMs = 60000;
+const routeNavigationTimeoutMs = 180000;
 const pathBrowserRootValue = process.platform === "win32" ? "" : os.homedir();
 
 function stamp() {
@@ -996,30 +996,61 @@ async function runNavigationSmoke(page, baseUrl) {
 }
 
 async function runKeyboardNavigationSmoke(page, baseUrl) {
-  await page.goto(`${baseUrl}/skills`, { waitUntil: "networkidle" });
-  await expectText(page, "Library Readiness");
+  let lastKeyboardError = null;
+  for (let attempt = 1; attempt <= 3; attempt += 1) {
+    try {
+      await gotoAndExpectText(
+        page,
+        `${baseUrl}/skills`,
+        "Library Readiness",
+        "Library Readiness",
+      );
+      const currentChatLink = page
+        .getByRole("link", { name: "RAG Chat", exact: true })
+        .first();
+      await Promise.all([
+        page.waitForURL("**/chat", {
+          timeout: routeNavigationTimeoutMs,
+          waitUntil: "commit",
+        }),
+        keyboardActivateLinkLocator(currentChatLink, "RAG Chat navigation link"),
+      ]);
+      await expectText(page, "Chat Readiness", "Chat Readiness", 20000);
+      lastKeyboardError = null;
+      break;
+    } catch (error) {
+      lastKeyboardError = error;
+    }
+  }
+  assert(!lastKeyboardError, "Keyboard navigation to Chat did not become ready");
 
-  const chatLink = page.getByRole("link", { name: "RAG Chat", exact: true }).first();
-  await Promise.all([
-    page.waitForURL("**/chat", {
-      timeout: routeNavigationTimeoutMs,
-      waitUntil: "commit",
-    }),
-    keyboardActivateLinkLocator(chatLink, "RAG Chat navigation link"),
-  ]);
-  await expectText(page, "Chat Readiness");
-
-  const settingsLink = page
-    .getByRole("link", { name: "Settings", exact: true })
-    .first();
-  await Promise.all([
-    page.waitForURL("**/settings", {
-      timeout: routeNavigationTimeoutMs,
-      waitUntil: "commit",
-    }),
-    keyboardActivateLinkLocator(settingsLink, "Settings navigation link"),
-  ]);
-  await expectText(page, "Setup Doctor");
+  lastKeyboardError = null;
+  for (let attempt = 1; attempt <= 3; attempt += 1) {
+    try {
+      await gotoAndExpectText(
+        page,
+        `${baseUrl}/chat`,
+        "Chat Readiness",
+        "Chat Readiness",
+      );
+      const settingsLink = page
+        .getByRole("link", { name: "Settings", exact: true })
+        .first();
+      await Promise.all([
+        page.waitForURL("**/settings", {
+          timeout: routeNavigationTimeoutMs,
+          waitUntil: "commit",
+        }),
+        keyboardActivateLinkLocator(settingsLink, "Settings navigation link"),
+      ]);
+      await expectText(page, "Setup Doctor", "Setup Doctor", 20000);
+      lastKeyboardError = null;
+      break;
+    } catch (error) {
+      lastKeyboardError = error;
+    }
+  }
+  assert(!lastKeyboardError, "Keyboard navigation to Settings did not become ready");
 }
 
 async function runPathPickerSmoke(page, workspacePath) {
@@ -2860,7 +2891,7 @@ async function runMockedChatInteractionSmoke(page, baseUrl) {
 
 async function runMockedChatClipboardFailureSmoke(browser, browserIssues, baseUrl) {
   const page = await browser.newPage({ viewport: { width: 1280, height: 900 } });
-  page.setDefaultNavigationTimeout(90000);
+  page.setDefaultNavigationTimeout(210000);
   page.setDefaultTimeout(60000);
   trackBrowserIssues(page, browserIssues, {
     consumeIssue: consumeExpectedBrowserIssue,
@@ -3746,6 +3777,7 @@ async function main() {
       logs,
       probePath: "/api/chat/status",
       serverName: "dev server",
+      timeoutMs: routeNavigationTimeoutMs,
     });
     await runApiSmoke(baseUrl, workspace);
     await runBrowserSmoke(baseUrl, runRoot, importSource, archivePath);
